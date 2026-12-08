@@ -2,6 +2,10 @@ project:
   type: website
   render:
     - index.qmd
+  # Fetched by the prompt player at the bottom of the page.
+  resources:
+    - feedback/tutor.yml
+    - assets/*.js
 
 lang: en
 
@@ -23,8 +27,12 @@ ai-feedback:
   mode: api
   # Similar problems is off by default; this enables it for every math-exercise.
   similar: true
-  policy-files: feedback/similar-problems.yml
-  policy: {default: similar-practice}
+  # Order matters: the prompt player replaces the last file (tutor.yml).
+  policy-files:
+    - feedback/similar-problems.yml
+    - feedback/tutor.yml
+  # Teaching feedback (step prompts) and similar-problem generation.
+  policy: {default: workshop, math-exercise: workshop-math, py-exercise: workshop-python}
   generation-policy: {default: similar-practice}
 
 pyodide:

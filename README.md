@@ -14,6 +14,15 @@ course guidance in `feedback/similar-problems.yml`. To try it, open the exercise
 reasoning model under **Model for generating problems**, then use **Similar
 problem**. Switch one exercise off with `#| similar: false`.
 
+## Prompt player
+
+The step prompts behind **Feedback** are in `feedback/tutor.yml`, selected in
+`_quarto.yml` (`policy: {default: workshop, math-exercise: workshop-math,
+py-exercise: workshop-python}`). The prompt player at the bottom of the page
+(`assets/prompt-player.js`) lets you edit that YAML, pick the policies, apply
+them in your own browser only and preview the resulting steps per exercise.
+Copy the result back into the file to make it permanent.
+
 ## Run locally
 
 Install Git, Python 3.12 and Quarto 1.8.27.

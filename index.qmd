@@ -4,6 +4,10 @@ lang: en
 toc: true
 math-exercise:
   lang: en
+include-after-body:
+  - text: |
+      <script src="assets/js-yaml.min.js"></script>
+      <script src="assets/prompt-player.js" data-feedback-dir="feedback/" data-files="tutor.yml"></script>
 ---
 
 Two small problems: one checked mathematics answer and one Python function.
@@ -39,3 +43,14 @@ assert add(2, 2) == 4, f"add(2, 2) returned {add(2, 2)!r}, expected 4."
 assert add(-3, 5) == 2, f"add(-3, 5) returned {add(-3, 5)!r}, expected 2: check negative numbers."
 assert abs(add(0.5, 0.25) - 0.75) < 1e-12, f"add(0.5, 0.25) returned {add(0.5, 0.25)!r}, expected 0.75: check decimal numbers."
 ```
+
+## Prompt player
+
+Try other step prompts for the **Feedback** button here. Edit
+`feedback/tutor.yml` below, choose the active policies and apply the change in
+this browser only. When you are happy with it, copy the text into the file in
+the repository.
+
+::: {#prompt-player}
+The prompt player needs JavaScript.
+:::
