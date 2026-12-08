@@ -11,7 +11,7 @@
     "href": "index.html#problem-1-a-sum",
     "title": "CTM workshop",
     "section": "Problem 1 — a sum",
-    "text": "Problem 1 — a sum\nCompute \\(2+2\\).\n\nCompute 2 + 2\n\n\n\\(2+2=\\) \n\n\n  ✓ Check\n  ⓘ Input help\n  \n    💬 Feedback\n    ⚙\n  \n\n\n\n\n\n\n\n\n\n\n\nNoteShow the Quarto source\n\n\n\n\n\nThe exercise, in index.qmd:\n```{math-exercise}\n#| label: workshop-two-plus-two\n#| caption: Compute 2 + 2\n#| mode: equivalent\n#| field-labels: 2 + 2\n\n$2+2=$ __[4]\n```\nThe Similar problem button is switched on for the whole site in _quarto.yml:\nai-feedback:\n  similar: true\n  policy-files:\n    - feedback/similar-problems.yml\n    - feedback/tutor.yml\n  generation-policy: {default: similar-practice}"
+    "text": "Problem 1 — a sum\nCompute \\(2+2\\).\n\nCompute 2 + 2\n\n\n\\(2+2=\\) \n\n\n  ✓ Check\n  ⓘ Input help\n  \n    💬 Feedback\n    ⚙\n  \n\n\n\n\n\n\n\n\n\n\n\nNoteShow the Quarto source\n\n\n\n\n\nThe exercise, in index.qmd:\n```{math-exercise}\n#| label: workshop-two-plus-two\n#| caption: Compute 2 + 2\n#| mode: equivalent\n#| field-labels: 2 + 2\n#| simpler: Two single-digit numbers whose sum is below 10.\n#| harder: Three terms, or two-digit numbers with a carry.\n\n$2+2=$ __[4]\n```\nThe Similar problem button is switched on for the whole site in _quarto.yml:\nai-feedback:\n  similar: true\n  policy-files:\n    - feedback/similar-problems.yml\n    - feedback/tutor.yml\n  generation-policy: {default: similar-practice}"
   },
   {
     "objectID": "index.html#problem-2-an-add-function-in-python",
@@ -25,6 +25,6 @@
     "href": "index.html#prompt-player",
     "title": "CTM workshop",
     "section": "Prompt player",
-    "text": "Prompt player\nTry other step prompts for the Feedback button here. Edit feedback/tutor.yml below, choose the active policies and apply the change in this browser only. When you are happy with it, copy the text into the file in the repository.\n\nThe prompt player needs JavaScript."
+    "text": "Prompt player\nTry other prompts here, in this browser only: the step prompts for the Feedback button (feedback/tutor.yml), the directions for Similar problem (feedback/similar-problems.yml) and each exercise’s own #| simpler:, #| same: and #| harder: text. When you are happy with a change, copy it into the repository.\n\nThe prompt player needs JavaScript."
   }
 ]
