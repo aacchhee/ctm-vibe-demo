@@ -10,7 +10,8 @@ include-after-body:
       <script src="assets/prompt-player.js?v=5" data-feedback-dir="feedback/" data-files="similar-problems.yml,tutor.yml"></script>
 ---
 
-Two small problems: one checked mathematics answer and one Python function.
+Three small problems: a checked mathematics answer, a Python function and
+nested exponents, where many different answers are equivalent.
 
 ## Problem 1 — a sum
 
@@ -105,6 +106,104 @@ The **Feedback** button needs `#| task:` in the exercise and this line in
 py-exercise:
   feedback: true
 ```
+:::
+
+## Problem 3 — nested exponents
+
+In all three parts any equivalent answer is accepted.
+
+### 3a — Reading a tower (easy)
+
+A tower of exponents is read from the top down.
+
+```{math-exercise}
+#| label: workshop-tower
+#| caption: Reading a tower of exponents
+#| mode: equivalent
+#| field-labels: 2^(3^2), (2^3)^2
+
+$2^{3^2}=$ _[512] $\qquad (2^3)^2=$ _[64]
+```
+
+::: {.callout-note collapse="true" appearance="simple"}
+## Show the Quarto source
+
+````markdown
+```{math-exercise}
+#| label: workshop-tower
+#| caption: Reading a tower of exponents
+#| mode: equivalent
+#| field-labels: 2^(3^2), (2^3)^2
+
+$2^{3^2}=$ _[512] $\qquad (2^3)^2=$ _[64]
+```
+````
+:::
+
+### 3b — Powers of powers (medium)
+
+The brackets decide what is multiplied.
+
+```{math-exercise}
+#| label: workshop-power-of-power
+#| caption: Powers of powers
+#| mode: equivalent
+#| vars: x
+#| field-labels: (x^2)^3, x^(2^3)
+
+Write as a power of $x$:
+$(x^2)^3=$ _[x**6] $\qquad x^{2^3}=$ _[x**8]
+```
+
+::: {.callout-note collapse="true" appearance="simple"}
+## Show the Quarto source
+
+````markdown
+```{math-exercise}
+#| label: workshop-power-of-power
+#| caption: Powers of powers
+#| mode: equivalent
+#| vars: x
+#| field-labels: (x^2)^3, x^(2^3)
+
+Write as a power of $x$:
+$(x^2)^3=$ _[x**6] $\qquad x^{2^3}=$ _[x**8]
+```
+````
+:::
+
+### 3c — When the exponent is a power (advanced)
+
+Find the exponents $r$ and $s$. Many different answers are correct here.
+
+```{math-exercise}
+#| label: workshop-exponent-of-exponent
+#| caption: Exponents that are powers
+#| mode: equivalent
+#| vars: n
+#| field-labels: r, s
+
+$2^{2^n}\cdot 2^{2^n}=2^{r}$, $\quad r=$ __[2**(n+1)]
+
+$\dfrac{2^{2^{n+1}}}{2^{2^n}}=2^{s}$, $\quad s=$ __[2**n]
+```
+
+::: {.callout-note collapse="true" appearance="simple"}
+## Show the Quarto source
+
+````markdown
+```{math-exercise}
+#| label: workshop-exponent-of-exponent
+#| caption: Exponents that are powers
+#| mode: equivalent
+#| vars: n
+#| field-labels: r, s
+
+$2^{2^n}\cdot 2^{2^n}=2^{r}$, $\quad r=$ __[2**(n+1)]
+
+$\dfrac{2^{2^{n+1}}}{2^{2^n}}=2^{s}$, $\quad s=$ __[2**n]
+```
+````
 :::
 
 ## Prompt player
