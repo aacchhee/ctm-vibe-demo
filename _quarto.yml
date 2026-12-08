@@ -38,5 +38,9 @@ ai-feedback:
 pyodide:
   lang: en
 
+# py-exercise has no AI feedback unless asked for (default false).
+py-exercise:
+  feedback: true
+
 ctm-assessment:
   markdown-lint: true
