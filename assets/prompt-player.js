@@ -7,7 +7,7 @@
 // pages (assets/handskrift/fyll-inn.js).
 //
 // <script src="assets/js-yaml.min.js"></script>
-// <script src="assets/prompt-player.js?v=3" data-feedback-dir="feedback/"
+// <script src="assets/prompt-player.js?v=4" data-feedback-dir="feedback/"
 //         data-files="similar-problems.yml,tutor.yml"></script>
 //
 // The ?v= in the page's src makes browsers fetch a changed player: raise it
@@ -102,7 +102,7 @@
     }
 
     // ---------- Controls ----------
-    const areas = FILES.map(name => el('textarea', {rows: '16', spellcheck: 'false', 'aria-label': name}));
+    const areas = FILES.map(name => el('textarea', {rows: '16', wrap: 'off', spellcheck: 'false', 'aria-label': name}));
     const menus = scopes => Object.fromEntries(scopes.map(scope => [scope, el('select', {class: 'form-select form-select-sm', 'aria-label': scope})]));
     const teachingMenus = menus(TEACHING), generationMenus = menus(GENERATION);
     function refreshPolicies(state) {
@@ -208,7 +208,8 @@
   function style() {
     document.head.append(el('style', {}, `
       .prompt-player { padding:.8rem 1rem; border:1px dashed var(--bs-border-color, #bbb); border-radius:.4rem; }
-      .prompt-player textarea { width:100%; font-family:var(--bs-font-monospace, monospace); font-size:.82rem; }
+      .prompt-player textarea { width:100%; font-family:var(--bs-font-monospace, monospace); font-size:.8rem; line-height:1.45;
+        white-space:pre; overflow-wrap:normal; overflow-x:auto; tab-size:2; }
       .prompt-player select { display:inline-block; width:auto; }
       .prompt-player-policies { display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; align-items:center; margin:.4rem 0; }
       .prompt-player-buttons { display:flex; flex-wrap:wrap; gap:.4rem; margin:.8rem 0; }
