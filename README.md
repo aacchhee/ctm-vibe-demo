@@ -16,12 +16,18 @@ problem**. Switch one exercise off with `#| similar: false`.
 
 ## Prompt player
 
-The step prompts behind **Feedback** are in `feedback/tutor.yml`, selected in
-`_quarto.yml` (`policy: {default: workshop, math-exercise: workshop-math,
-py-exercise: workshop-python}`). The prompt player at the bottom of the page
-(`assets/prompt-player.js`) lets you edit that YAML, pick the policies, apply
-them in your own browser only and preview the resulting steps per exercise.
-Copy the result back into the file to make it permanent.
+The prompt player at the bottom of the page (`assets/prompt-player.js`) lets
+you try, in your own browser only:
+
+- the step prompts behind **Feedback** (`feedback/tutor.yml`, selected in
+  `_quarto.yml` with `policy:`),
+- the **Similar problem** directions (`feedback/similar-problems.yml`, selected
+  with `generation-policy:`),
+- each math-exercise's own `#| simpler:`, `#| same:` and `#| harder:` text;
+  every exercise with the button is listed, including ones added later.
+
+It previews what the AI is told per exercise. Copy the result back into the
+files (or the exercise) to make it permanent.
 
 ## Run locally
 

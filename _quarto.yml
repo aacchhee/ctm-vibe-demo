@@ -4,6 +4,7 @@ project:
     - index.qmd
   # Fetched by the prompt player at the bottom of the page.
   resources:
+    - feedback/similar-problems.yml
     - feedback/tutor.yml
     - assets/*.js
 
@@ -27,7 +28,7 @@ ai-feedback:
   mode: api
   # Similar problems is off by default; this enables it for every math-exercise.
   similar: true
-  # Order matters: the prompt player replaces the last file (tutor.yml).
+  # Order matters: the prompt player replaces these last two files.
   policy-files:
     - feedback/similar-problems.yml
     - feedback/tutor.yml

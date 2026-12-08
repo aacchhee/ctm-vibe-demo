@@ -7,7 +7,7 @@ math-exercise:
 include-after-body:
   - text: |
       <script src="assets/js-yaml.min.js"></script>
-      <script src="assets/prompt-player.js" data-feedback-dir="feedback/" data-files="tutor.yml"></script>
+      <script src="assets/prompt-player.js" data-feedback-dir="feedback/" data-files="similar-problems.yml,tutor.yml"></script>
 ---
 
 Two small problems: one checked mathematics answer and one Python function.
@@ -21,6 +21,8 @@ Compute $2+2$.
 #| caption: Compute 2 + 2
 #| mode: equivalent
 #| field-labels: 2 + 2
+#| simpler: Two single-digit numbers whose sum is below 10.
+#| harder: Three terms, or two-digit numbers with a carry.
 
 $2+2=$ __[4]
 ```
@@ -36,6 +38,8 @@ The exercise, in `index.qmd`:
 #| caption: Compute 2 + 2
 #| mode: equivalent
 #| field-labels: 2 + 2
+#| simpler: Two single-digit numbers whose sum is below 10.
+#| harder: Three terms, or two-digit numbers with a carry.
 
 $2+2=$ __[4]
 ```
@@ -105,10 +109,11 @@ py-exercise:
 
 ## Prompt player
 
-Try other step prompts for the **Feedback** button here. Edit
-`feedback/tutor.yml` below, choose the active policies and apply the change in
-this browser only. When you are happy with it, copy the text into the file in
-the repository.
+Try other prompts here, in this browser only: the step prompts for the
+**Feedback** button (`feedback/tutor.yml`), the directions for **Similar
+problem** (`feedback/similar-problems.yml`) and each exercise's own
+`#| simpler:`, `#| same:` and `#| harder:` text. When you are happy with a
+change, copy it into the repository.
 
 ::: {#prompt-player}
 The prompt player needs JavaScript.
