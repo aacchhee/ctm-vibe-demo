@@ -7,7 +7,7 @@ math-exercise:
 include-after-body:
   - text: |
       <script src="assets/js-yaml.min.js?v=4.1.0"></script>
-      <script src="assets/prompt-player.js?v=4" data-feedback-dir="feedback/" data-files="similar-problems.yml,tutor.yml"></script>
+      <script src="assets/prompt-player.js?v=5" data-feedback-dir="feedback/" data-files="similar-problems.yml,tutor.yml"></script>
 ---
 
 Two small problems: one checked mathematics answer and one Python function.

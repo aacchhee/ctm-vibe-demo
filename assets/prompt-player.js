@@ -7,7 +7,7 @@
 // pages (assets/handskrift/fyll-inn.js).
 //
 // <script src="assets/js-yaml.min.js"></script>
-// <script src="assets/prompt-player.js?v=4" data-feedback-dir="feedback/"
+// <script src="assets/prompt-player.js?v=5" data-feedback-dir="feedback/"
 //         data-files="similar-problems.yml,tutor.yml"></script>
 //
 // The ?v= in the page's src makes browsers fetch a changed player: raise it
