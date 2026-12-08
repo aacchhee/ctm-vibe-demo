@@ -1,0 +1,29 @@
+project:
+  type: website
+  render:
+    - index.qmd
+
+lang: en
+
+filters:
+  - path: _extensions/ctm-assessment/tab-ids.lua
+    at: pre-ast
+  - ctm-assessment
+
+website:
+  title: "CTM vibe demo"
+  site-url: https://aacchhee.github.io/ctm-vibe-demo/
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+
+ai-feedback:
+  mode: api
+
+pyodide:
+  lang: en
+
+ctm-assessment:
+  markdown-lint: true

@@ -1,0 +1,26 @@
+# CTM vibe demo
+
+A one-page Quarto site using CTM Assessment: a checked mathematics answer
+(`math-exercise`) and a Python function exercise (`py-exercise`).
+It installs only the `ctm-assessment` package, at the commit in
+`quarto-extensions.yml`, with the same setup script as `ctm-demo`.
+
+## Run locally
+
+Install Git, Python 3.12 and Quarto 1.8.27.
+
+```bash
+python -m venv .venv
+# Activate .venv for your shell.
+python -m pip install -r requirements.txt
+python scripts/setup.py
+quarto preview
+```
+
+## GitHub Pages
+
+Pushes to `main` render and publish to `gh-pages`; pull requests build without
+publishing. After the first successful build, select
+**Settings → Pages → Deploy from a branch → gh-pages / (root)**.
+
+Expected URL: <https://aacchhee.github.io/ctm-vibe-demo/>.

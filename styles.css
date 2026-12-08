@@ -1,0 +1,4 @@
+/* Compact answer fields. */
+.math-exercise-cell .math-input-small { width: 12ch; max-width: 100%; }
+.math-exercise-cell .math-input-medium { width: 18ch; max-width: 100%; }
+.math-exercise-cell textarea.math-input-large { width: 28ch; max-width: 100%; }

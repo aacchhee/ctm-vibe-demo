@@ -1,0 +1,6 @@
+# CTM Assessment owns the component manifest and its temporary Pyodide pin.
+plugins:
+- name: ctm-assessment
+  repo: https://github.com/Erasmus-CTM/ctm-assessment.git
+  ref: 85401242f536f44207ee78e253c1204f611227b2
+  path: _extensions/ctm-assessment

@@ -1,0 +1,41 @@
+---
+title: "CTM workshop"
+lang: en
+toc: true
+math-exercise:
+  lang: en
+---
+
+Two small problems: one checked mathematics answer and one Python function.
+
+## Problem 1 — a sum
+
+Compute $2+2$.
+
+```{math-exercise}
+#| label: workshop-two-plus-two
+#| caption: Compute 2 + 2
+#| mode: equivalent
+#| field-labels: 2 + 2
+
+$2+2=$ __[4]
+```
+
+## Problem 2 — an `add` function in Python
+
+Write `add(a, b)` so that it returns the sum of `a` and `b`.
+For example, `add(2, 2)` is `4`.
+
+```{py-exercise}
+#| label: workshop-python-add
+#| caption: The add function, in Python
+#| task: Write add(a, b) to return the sum of a and b.
+def add(a, b):
+    pass
+
+## TESTS ##
+assert add(2, 2) is not None, "add(2, 2) returned None: does the function end with a return statement?"
+assert add(2, 2) == 4, f"add(2, 2) returned {add(2, 2)!r}, expected 4."
+assert add(-3, 5) == 2, f"add(-3, 5) returned {add(-3, 5)!r}, expected 2: check negative numbers."
+assert abs(add(0.5, 0.25) - 0.75) < 1e-12, f"add(0.5, 0.25) returned {add(0.5, 0.25)!r}, expected 0.75: check decimal numbers."
+```

@@ -1,0 +1,5 @@
+PyYAML>=6
+jupyter>=1
+nbformat>=5
+sympy>=1.13  # umbrella checker build; the browser uses Pyodide's SymPy 1.13.3, which CI installs
+networkx>=3.4  # umbrella graph checker build
