@@ -1,9 +1,18 @@
 # CTM vibe demo
 
 A one-page Quarto site using CTM Assessment: a checked mathematics answer
-(`math-exercise`) and a Python function exercise (`py-exercise`).
+(`math-exercise`, with the AI **Similar problem** button) and a Python function
+exercise (`py-exercise`).
 It installs only the `ctm-assessment` package, at the commit in
 `quarto-extensions.yml`, with the same setup script as `ctm-demo`.
+
+## Similar problems
+
+Enabled for the whole site in `_quarto.yml` (`ai-feedback: similar: true`), with
+course guidance in `feedback/similar-problems.yml`. To try it, open the exercise's
+**Settings**, choose **Direct API**, enter your provider's API URL and key, pick a
+reasoning model under **Model for generating problems**, then use **Similar
+problem**. Switch one exercise off with `#| similar: false`.
 
 ## Run locally
 

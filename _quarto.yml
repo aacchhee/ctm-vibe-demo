@@ -21,6 +21,11 @@ format:
 
 ai-feedback:
   mode: api
+  # Similar problems is off by default; this enables it for every math-exercise.
+  similar: true
+  policy-files: feedback/similar-problems.yml
+  policy: {default: similar-practice}
+  generation-policy: {default: similar-practice}
 
 pyodide:
   lang: en
