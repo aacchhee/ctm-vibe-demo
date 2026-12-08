@@ -110,10 +110,9 @@ py-exercise:
 ## Prompt player
 
 Try other prompts here, in this browser only: the step prompts for the
-**Feedback** button (`feedback/tutor.yml`), the directions for **Similar
-problem** (`feedback/similar-problems.yml`) and each exercise's own
-`#| simpler:`, `#| same:` and `#| harder:` text. When you are happy with a
-change, copy it into the repository.
+**Feedback** button (`feedback/tutor.yml`) and the directions for **Similar
+problem** (`feedback/similar-problems.yml`). When you are happy with a change,
+copy it into the file in the repository.
 
 ::: {#prompt-player}
 The prompt player needs JavaScript.

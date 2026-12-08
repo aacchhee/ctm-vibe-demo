@@ -22,11 +22,10 @@ you try, in your own browser only:
 - the step prompts behind **Feedback** (`feedback/tutor.yml`, selected in
   `_quarto.yml` with `policy:`),
 - the **Similar problem** directions (`feedback/similar-problems.yml`, selected
-  with `generation-policy:`),
-- each math-exercise's own `#| simpler:`, `#| same:` and `#| harder:` text;
-  every exercise with the button is listed, including ones added later.
+  with `generation-policy:`).
 
-It previews what the AI is told per exercise. Copy the result back into the
+It previews what the AI is told per exercise, including an exercise's own
+`#| simpler:` / `#| same:` / `#| harder:` text (edited in the exercise itself). Copy the result back into the
 files (or the exercise) to make it permanent.
 
 ## Run locally

@@ -1,7 +1,8 @@
 // Prompt player: try edited prompts in this browser, without rebuilding the site:
 //  - the step prompts behind Feedback (teaching policies),
-//  - the Similar problem directions (generation policy, easier/same/harder),
-//  - each math-exercise's own #| simpler: / #| same: / #| harder: text.
+//  - the Similar problem directions (generation policy, easier/same/harder).
+// The preview also shows each math-exercise's own #| simpler: / #| same: /
+// #| harder: text (read-only; edit it in the exercise).
 // Not a CTM feature; adapted from the prompt sandbox of ctm-demo's handwriting
 // pages (assets/handskrift/fyll-inn.js).
 //
@@ -13,8 +14,8 @@
 // the same order; the player replaces those layers. It fills #prompt-player, or
 // appends itself to <main>. It reaches into CTM's policy configuration
 // (window.__aiFeedbackPolicies, read by CTM at each click), AIFeedback's policy
-// resolvers and math-exercise's data-similar-guidance attribute (also read at
-// each click); if a CTM update breaks it, this script is what needs fixing.
+// resolvers and math-exercise's data-similar-guidance attribute; if a CTM
+// update breaks it, this script is what needs fixing.
 (function () {
   'use strict';
 
@@ -22,10 +23,10 @@
   const SITE = new URL(script.dataset.site || '../', script.src);
   const FEEDBACK_DIR = new URL(script.dataset.feedbackDir || 'feedback/', SITE);
   const FILES = (script.dataset.files || 'tutor.yml').split(',').map(s => s.trim()).filter(Boolean);
-  const KEY = 'ctm-prompt-player-v2|' + location.pathname;
+  const KEY = 'ctm-prompt-player-v3|' + location.pathname;
   const TEACHING = ['default', 'math-exercise', 'py-exercise'];
   const GENERATION = ['default', 'math-exercise'];
-  const DIRECTIONS = [['easier', 'Easier', 'simpler'], ['same', 'Another one like this', 'same'], ['harder', 'Harder', 'harder']];
+  const DIRECTIONS = [['easier', 'Easier'], ['same', 'Another one like this'], ['harder', 'Harder']];
 
   function el(tag, attrs, ...children) {
     const node = document.createElement(tag);
@@ -78,13 +79,8 @@
     }
     const keep = original.layers.slice(0, Math.max(0, original.layers.length - FILES.length));
     const all = exercises();
-    const similar = all.filter(ex => ex.similar);
-    const authoredGuidance = Object.fromEntries(similar.map(ex => [ex.id, ex.cell.dataset.similarGuidance || '{}']));
     const repoTexts = await Promise.all(FILES.map(name => fetch(new URL(name, FEEDBACK_DIR), {cache: 'no-store'}).then(r => r.ok ? r.text() : '')));
-    const repoState = {
-      texts: repoTexts, policy: asMap(original.projectPolicy), generation: asMap(original.generationPolicy),
-      guidance: Object.fromEntries(similar.map(ex => [ex.id, {easier: '', same: '', harder: '', ...json(authoredGuidance[ex.id], {})}]))
-    };
+    const repoState = {texts: repoTexts, policy: asMap(original.projectPolicy), generation: asMap(original.generationPolicy)};
 
     function pick(map, scopes) { const out = {}; for (const s of scopes) if (map[s]) out[s] = map[s]; return out; }
     function configuration(state) {
@@ -99,12 +95,7 @@
         if (ex.similar) F.resolveGenerationPolicy('math-exercise', 'en', config, select(ex, true));
       }
       window.__aiFeedbackPolicies = config;
-      for (const ex of exercises()) if (ex.similar && state.guidance?.[ex.id]) ex.cell.dataset.similarGuidance = JSON.stringify(state.guidance[ex.id]);
       banner.hidden = false;
-    }
-    function restore() {
-      window.__aiFeedbackPolicies = original;
-      for (const ex of exercises()) if (ex.id in authoredGuidance) ex.cell.dataset.similarGuidance = authoredGuidance[ex.id];
     }
 
     // ---------- Controls ----------
@@ -121,21 +112,13 @@
         }
       }
     }
-    const guidanceInputs = Object.fromEntries(similar.map(ex => [ex.id, Object.fromEntries(DIRECTIONS.map(([key, label]) =>
-      [key, el('textarea', {rows: '2', spellcheck: 'false', 'aria-label': label + ' — ' + ex.id})]))]));
     function fill(state) {
       areas.forEach((area, i) => { area.value = state.texts[i] ?? repoTexts[i]; });
       refreshPolicies(state);
-      for (const ex of similar) for (const [key] of DIRECTIONS) guidanceInputs[ex.id][key].value = state.guidance?.[ex.id]?.[key] ?? repoState.guidance[ex.id][key];
     }
     function current() {
       const read = menus => Object.fromEntries(Object.entries(menus).map(([s, m]) => [s, m.value]));
-      return {texts: areas.map(a => a.value), policy: read(teachingMenus), generation: read(generationMenus),
-        guidance: Object.fromEntries(similar.map(ex => [ex.id, Object.fromEntries(DIRECTIONS.map(([key]) => [key, guidanceInputs[ex.id][key].value.trim()]))]))};
-    }
-    function directives(id) {
-      const g = current().guidance[id] || {};
-      return DIRECTIONS.filter(([key]) => g[key]).map(([key, , directive]) => '#| ' + directive + ': ' + g[key].replace(/\s+/g, ' ')).join('\n');
+      return {texts: areas.map(a => a.value), policy: read(teachingMenus), generation: read(generationMenus)};
     }
 
     // ---------- Preview ----------
@@ -164,10 +147,10 @@
           // The author instructions as math-exercise assembles them (math-similar.js).
           const direction = useMenu.value;
           const policy = F.resolveGenerationPolicy('math-exercise', 'en', config, select(ex, true));
-          const addon = state.guidance[ex.id]?.[direction] || '';
+          const addon = json(ex.cell.dataset.similarGuidance, {})[direction] || '';
           preview.textContent = '— Base instructions —\n' + policy.basePrompts.join('\n\n')
             + '\n\n— Direction (from the policy) —\n' + (policy[direction] || '(none)')
-            + '\n\n— Direction (from this exercise) —\n' + (addon || '(none)');
+            + '\n\n— Direction (from the exercise’s #| line) —\n' + (addon || '(none)');
         }
       } catch (error) { preview.textContent = 'Error: ' + error.message; }
     }
@@ -183,10 +166,6 @@
     }
     const menuRow = (title, menus) => el('div', {class: 'prompt-player-policies'}, el('strong', {}, title),
       ...Object.entries(menus).map(([scope, menu]) => el('label', {}, (scope === 'default' ? 'common' : scope) + ': ', menu)));
-    const guidanceBlocks = similar.map(ex => el('div', {class: 'prompt-player-exercise'},
-      el('h5', {}, ex.id),
-      ...DIRECTIONS.map(([key, label, directive]) => el('label', {}, label + ' (#| ' + directive + ':)', guidanceInputs[ex.id][key])),
-      button('Copy #| lines for ' + ex.id, () => copyText(directives(ex.id) || '(no lines)', 'The #| lines are copied. Paste them into the exercise in index.qmd.'))));
 
     const player = el('div', {class: 'prompt-player'},
       el('p', {}, 'Edit the prompts and choose “Use in this browser”. The next click on Feedback or Similar problem uses them; the change stays in this browser until you reset.'),
@@ -194,18 +173,13 @@
       menuRow('Similar-problem policy', generationMenus),
       ...FILES.flatMap((name, i) => [el('h4', {}, 'feedback/' + name), areas[i],
         button('Copy ' + name, () => copyText(areas[i].value, name + ' is copied. Paste it into feedback/' + name + ' in the repository.', areas[i]))]),
-      el('h4', {}, 'Similar problem: each exercise’s own directions'),
-      el('p', {class: 'prompt-player-note'}, similar.length
-        ? 'Added after the policy’s easier/same/harder text. Every math-exercise with a Similar problem button on this page is listed. In a policy file, “exercises: math-exercise: <label>:” can also set easier/same/harder for one exercise.'
-        : 'No exercise on this page has a Similar problem button.'),
-      ...guidanceBlocks,
       el('div', {class: 'prompt-player-buttons'},
         button('Use in this browser', () => {
           try { const next = current(); apply(next); save(next); status.textContent = 'Active. The next click on Feedback or Similar problem uses these prompts.'; showPreview(); }
           catch (error) { status.textContent = 'Not applied, there is an error: ' + error.message; }
         }, 'primary'),
         button('Reset to the repository version', () => {
-          save(null); restore(); fill(repoState); banner.hidden = true;
+          save(null); window.__aiFeedbackPolicies = original; fill(repoState); banner.hidden = true;
           status.textContent = 'The prompts from the repository are active again.'; showPreview();
         })),
       status,
@@ -234,8 +208,6 @@
       .prompt-player textarea { width:100%; font-family:var(--bs-font-monospace, monospace); font-size:.82rem; }
       .prompt-player select { display:inline-block; width:auto; }
       .prompt-player-policies { display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; align-items:center; margin:.4rem 0; }
-      .prompt-player-exercise { margin:.6rem 0; padding:.5rem .7rem; background:var(--bs-tertiary-bg, #f6f7f9); border-radius:.3rem; }
-      .prompt-player-exercise label { display:block; margin:.3rem 0; font-size:.92em; }
       .prompt-player-buttons { display:flex; flex-wrap:wrap; gap:.4rem; margin:.8rem 0; }
       .prompt-player-status, .prompt-player-note { font-size:.9em; color:var(--bs-secondary-color, #555); }
       .prompt-player-preview { white-space:pre-wrap; max-height:28rem; overflow:auto; font-size:.82rem; margin-top:.5rem; }
