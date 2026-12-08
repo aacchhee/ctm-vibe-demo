@@ -19,5 +19,12 @@
     "title": "CTM workshop",
     "section": "Problem 2 — an add function in Python",
     "text": "Problem 2 — an add function in Python\nWrite add(a, b) so that it returns the sum of a and b. For example, add(2, 2) is 4.\n\n  \n    Please enable JavaScript to load the interactive exercise."
+  },
+  {
+    "objectID": "index.html#prompt-player",
+    "href": "index.html#prompt-player",
+    "title": "CTM workshop",
+    "section": "Prompt player",
+    "text": "Prompt player\nTry other step prompts for the Feedback button here. Edit feedback/tutor.yml below, choose the active policies and apply the change in this browser only. When you are happy with it, copy the text into the file in the repository.\n\nThe prompt player needs JavaScript."
   }
 ]

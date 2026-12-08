@@ -1,0 +1,57 @@
+# The tutor: the step prompts behind the Feedback button.
+#
+# _quarto.yml selects the policies for teaching feedback:
+#   ai-feedback:
+#     policy: {default: workshop, math-exercise: workshop-math, py-exercise: workshop-python}
+# "default" adds common instructions; the integration policy supplies the steps.
+# The integration policies keep CTM's shipped base instructions (they set no
+# base-prompt of their own).
+#
+# Each click on Feedback goes one step up; after the last step, it repeats.
+# "steps" is replaced as a whole, never merged step by step.
+#
+# Try changes in the prompt player at the bottom of the page first, then copy
+# the text back into this file.
+
+ai-feedback:
+  policies:
+
+    workshop:
+      base-prompt: >-
+        This is a workshop for university teachers trying out the tools.
+        Keep the feedback short and friendly, and write in English.
+
+    workshop-math:
+      max-words: 120
+      steps:
+        - step-prompt: >-
+            Level 1, question. Ask exactly one guiding question in one or two
+            sentences. Do not give a formula, method, intermediate value or answer.
+        - step-prompt: >-
+            Level 2, concept. Name the idea or rule that applies here and what
+            to think about next, without calculations or answers.
+        - step-prompt: >-
+            Level 3, method. Describe the procedure in at most three numbered
+            steps, and stop before the task-specific calculation.
+        - step-prompt: >-
+            Level 4, solution. Give a concise complete worked solution with the
+            final answer.
+          allow-full-solution: true
+
+    workshop-python:
+      max-words: 150
+      steps:
+        - step-prompt: >-
+            Level 1, where. Point to the line or part of the code where the
+            problem is, without explaining why.
+        - step-prompt: >-
+            Level 2, why. Explain the problem concretely, using the test
+            results, without giving solution code.
+        - step-prompt: >-
+            Level 3, how. Describe the fix in words, step by step, still
+            without finished solution code.
+
+    # An alternative to try in the prompt player: shorter Python hints.
+    workshop-python-brief:
+      extends: workshop-python
+      max-words: 60
