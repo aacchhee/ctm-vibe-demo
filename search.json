@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "CTM workshop",
     "section": "",
-    "text": "Your answers are saved only in this browser.Do not save on this device\nExport my answers\nDelete answers on this page\nDelete all your answers in this course\nTwo small problems: one checked mathematics answer and one Python function."
+    "text": "Your answers are saved only in this browser.Do not save on this device\nExport my answers\nDelete answers on this page\nDelete all your answers in this course\nThree small problems: a checked mathematics answer, a Python function and nested exponents, where many different answers are equivalent."
   },
   {
     "objectID": "index.html#problem-1-a-sum",
@@ -19,6 +19,13 @@
     "title": "CTM workshop",
     "section": "Problem 2 — an add function in Python",
     "text": "Problem 2 — an add function in Python\nWrite add(a, b) so that it returns the sum of a and b. For example, add(2, 2) is 4.\n\n  \n    Please enable JavaScript to load the interactive exercise.\n  \n\n\n\n\n\n\n\n\nNoteShow the Quarto source\n\n\n\n\n\nThe exercise, in index.qmd:\n```{py-exercise}\n#| label: workshop-python-add\n#| caption: The add function, in Python\n#| task: Write add(a, b) to return the sum of a and b.\ndef add(a, b):\n    pass\n\n## TESTS ##\nassert add(2, 2) is not None, \"add(2, 2) returned None: does the function end with a return statement?\"\nassert add(2, 2) == 4, f\"add(2, 2) returned {add(2, 2)!r}, expected 4.\"\nassert add(-3, 5) == 2, f\"add(-3, 5) returned {add(-3, 5)!r}, expected 2: check negative numbers.\"\nassert abs(add(0.5, 0.25) - 0.75) &lt; 1e-12, f\"add(0.5, 0.25) returned {add(0.5, 0.25)!r}, expected 0.75: check decimal numbers.\"\n```\nThe Feedback button needs #| task: in the exercise and this line in _quarto.yml:\npy-exercise:\n  feedback: true"
+  },
+  {
+    "objectID": "index.html#problem-3-nested-exponents",
+    "href": "index.html#problem-3-nested-exponents",
+    "title": "CTM workshop",
+    "section": "Problem 3 — nested exponents",
+    "text": "Problem 3 — nested exponents\nIn all three parts any equivalent answer is accepted.\n\n3a — Reading a tower (easy)\nA tower of exponents is read from the top down.\n\nReading a tower of exponents\n\n\n\\(2^{3^2}=\\)  \\(\\qquad (2^3)^2=\\) \n\n\n  ✓ Check\n  ⓘ Input help\n  \n    💬 Feedback\n    ⚙\n  \n\n\n\n\n\n\n\n\n\n\n\nNoteShow the Quarto source\n\n\n\n\n\n```{math-exercise}\n#| label: workshop-tower\n#| caption: Reading a tower of exponents\n#| mode: equivalent\n#| field-labels: 2^(3^2), (2^3)^2\n\n$2^{3^2}=$ _[512] $\\qquad (2^3)^2=$ _[64]\n```\n\n\n\n\n\n3b — Powers of powers (medium)\nThe brackets decide what is multiplied.\n\nPowers of powers\n\n\nWrite as a power of \\(x\\):\n\\((x^2)^3=\\)  \\(\\qquad x^{2^3}=\\) \n\n\n  ✓ Check\n  ⓘ Input help\n  \n    💬 Feedback\n    ⚙\n  \n\n\n\n\n\n\n\n\n\n\n\nNoteShow the Quarto source\n\n\n\n\n\n```{math-exercise}\n#| label: workshop-power-of-power\n#| caption: Powers of powers\n#| mode: equivalent\n#| vars: x\n#| field-labels: (x^2)^3, x^(2^3)\n\nWrite as a power of $x$:\n$(x^2)^3=$ _[x**6] $\\qquad x^{2^3}=$ _[x**8]\n```\n\n\n\n\n\n3c — When the exponent is a power (advanced)\nFind the exponents \\(r\\) and \\(s\\). Many different answers are correct here.\n\nExponents that are powers\n\n\n\\(2^{2^n}\\cdot 2^{2^n}=2^{r}\\), \\(\\quad r=\\) \n\n\\(\\dfrac{2^{2^{n+1}}}{2^{2^n}}=2^{s}\\), \\(\\quad s=\\) \n\n\n  ✓ Check\n  ⓘ Input help\n  \n    💬 Feedback\n    ⚙\n  \n\n\n\n\n\n\n\n\n\n\n\nNoteShow the Quarto source\n\n\n\n\n\n```{math-exercise}\n#| label: workshop-exponent-of-exponent\n#| caption: Exponents that are powers\n#| mode: equivalent\n#| vars: n\n#| field-labels: r, s\n\n$2^{2^n}\\cdot 2^{2^n}=2^{r}$, $\\quad r=$ __[2**(n+1)]\n\n$\\dfrac{2^{2^{n+1}}}{2^{2^n}}=2^{s}$, $\\quad s=$ __[2**n]\n```"
   },
   {
     "objectID": "index.html#prompt-player",
