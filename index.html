@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -39,7 +74,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6c0f3ef3adbf7af82325cfd70e5517c6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-ceb37d41fab3c2fae8051fabfb1476cd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/ctm-resize-1/ctm-resize.js"></script>
 <link href="site_libs/quarto-contrib/ctm-resize-1/ctm-resize.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/ctm-coi-frame-startup-1/coi-frame-startup.js"></script>
@@ -180,7 +215,7 @@ window.Quarto = {
 <section id="problem-1-a-sum" class="level2">
 <h2 class="anchored" data-anchor-id="problem-1-a-sum">Problem 1 — a sum</h2>
 <p>Compute <span class="math inline">\(2+2\)</span>.</p>
-<div class="math-exercise-cell" data-similar="true" data-similar-guidance="{&quot;easier&quot;:&quot;&quot;,&quot;harder&quot;:&quot;&quot;,&quot;same&quot;:&quot;&quot;}" data-generation-policy="{&quot;exercise&quot;:&quot;workshop-two-plus-two&quot;,&quot;name&quot;:&quot;&quot;}" data-similar-data="" id="math-exercise-1" data-label="workshop-two-plus-two" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="false" data-form-credit="0.5" data-field-labels="[&quot;2 + 2&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;workshop-two-plus-two&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;Problem 1 — a sum\nCompute \\(2+2\\).&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-runtime-id="ctm-block-1" data-ctm-id="workshop-two-plus-two" data-ctm-save="true" data-ctm-source="b8238e479194f819" data-fields="[&quot;math-exercise-1-f1&quot;]" data-structural-field-labels="[&quot;&quot;]">
+<div class="math-exercise-cell" data-similar="true" data-similar-guidance="{&quot;easier&quot;:&quot;&quot;,&quot;harder&quot;:&quot;&quot;,&quot;same&quot;:&quot;&quot;}" data-generation-policy="{&quot;exercise&quot;:&quot;workshop-two-plus-two&quot;,&quot;name&quot;:&quot;&quot;}" data-similar-data="" id="math-exercise-1" data-label="workshop-two-plus-two" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="false" data-form-credit="0.5" data-field-labels="[&quot;2 + 2&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;workshop-two-plus-two&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;Problem 1 — a sum\nCompute \\(2+2\\).&quot;" data-context-text="&quot;&quot;" data-ctm-source="b8238e479194f819" data-ctm-component="math-exercise" data-ctm-id="workshop-two-plus-two" data-ctm-save="true" data-ctm-runtime-id="ctm-block-1" data-fields="[&quot;math-exercise-1-f1&quot;]" data-structural-field-labels="[&quot;&quot;]">
 <div class="math-exercise-caption math-exercise-toggle" data-math-exercise-source="Compute 2 + 2" role="button" tabindex="0" aria-expanded="false"><span class="math-chevron" aria-hidden="true"></span>Compute 2 + 2</div>
 
 <div class="math-exercise-body" aria-hidden="true">
@@ -198,11 +233,49 @@ window.Quarto = {
 <div class="math-feedback-area"></div>
 </div>
 </div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Show the Quarto source
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The exercise, in <code>index.qmd</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-ai-feedback-context="Problem 1 — a sum
+Compute \(2+2\).
+Show the Quarto source
+The exercise, in index.qmd:"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{math-exercise}</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="in">#| label: workshop-two-plus-two</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="in">#| caption: Compute 2 + 2</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="in">#| mode: equivalent</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="in">#| field-labels: 2 + 2</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="in">$2+2=$ __[4]</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <strong>Similar problem</strong> button is switched on for the whole site in <code>_quarto.yml</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-ai-feedback-context="Problem 1 — a sum
+Compute \(2+2\).
+Show the Quarto source
+The exercise, in index.qmd:
+The Similar problem button is switched on for the whole site in _quarto.yml:"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ai-feedback</span><span class="kw">:</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">similar</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">policy-files</span><span class="kw">:</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> feedback/similar-problems.yml</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> feedback/tutor.yml</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">generation-policy</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">default</span><span class="kw">:</span><span class="at"> similar-practice</span><span class="kw">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-2-an-add-function-in-python" class="level2">
 <h2 class="anchored" data-anchor-id="problem-2-an-add-function-in-python">Problem 2 — an <code>add</code> function in Python</h2>
 <p>Write <code>add(a, b)</code> so that it returns the sum of <code>a</code> and <code>b</code>. For example, <code>add(2, 2)</code> is <code>4</code>.</p>
-<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="workshop-python-add" data-ctm-runtime-id="ctm-block-2" data-ctm-source="d2f182fcfd9daa73" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="workshop-python-add" data-ctm-runtime-id="ctm-block-4" data-ctm-source="d2f182fcfd9daa73" data-ctm-save="true">
   <noscript>
     Please enable JavaScript to load the interactive exercise.
   </noscript>
@@ -210,6 +283,45 @@ window.Quarto = {
 <script>
 (window.__pyExercises = window.__pyExercises || []).push({"caption":"The add function, in Python","feedbackContext":{"mode":"auto","refs":"auto","text":"Problem 2 — an add function in Python\nWrite add(a, b) so that it returns the sum of a and b. For example, add(2, 2) is 4."},"feedbackLanguage":"en","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"workshop-python-add","learnerLevel":"","policySelection":{"exercise":"workshop-python-add","name":""},"save":true,"showTestHints":true,"source":"d2f182fcfd9daa73","starter":"def add(a, b):\n    pass","storeId":"workshop-python-add","task":"Write add(a, b) to return the sum of a and b.","tests":"assert add(2, 2) is not None, \"add(2, 2) returned None: does the function end with a return statement?\"\nassert add(2, 2) == 4, f\"add(2, 2) returned {add(2, 2)!r}, expected 4.\"\nassert add(-3, 5) == 2, f\"add(-3, 5) returned {add(-3, 5)!r}, expected 2: check negative numbers.\"\nassert abs(add(0.5, 0.25) - 0.75) \u003c 1e-12, f\"add(0.5, 0.25) returned {add(0.5, 0.25)!r}, expected 0.75: check decimal numbers.\""});
 </script>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Show the Quarto source
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The exercise, in <code>index.qmd</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-ai-feedback-context="Problem 2 — an add function in Python
+Write add(a, b) so that it returns the sum of a and b. For example, add(2, 2) is 4.
+Show the Quarto source
+The exercise, in index.qmd:"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{py-exercise}</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: workshop-python-add</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| caption: The add function, in Python</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">#| task: Write add(a, b) to return the sum of a and b.</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> add(a, b):</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">pass</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co">## TESTS ##</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> add(<span class="dv">2</span>, <span class="dv">2</span>) <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>, <span class="st">"add(2, 2) returned None: does the function end with a return statement?"</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> add(<span class="dv">2</span>, <span class="dv">2</span>) <span class="op">==</span> <span class="dv">4</span>, <span class="ss">f"add(2, 2) returned </span><span class="sc">{</span>add(<span class="dv">2</span>, <span class="dv">2</span>)<span class="sc">!r}</span><span class="ss">, expected 4."</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> add(<span class="op">-</span><span class="dv">3</span>, <span class="dv">5</span>) <span class="op">==</span> <span class="dv">2</span>, <span class="ss">f"add(-3, 5) returned </span><span class="sc">{</span>add(<span class="op">-</span><span class="dv">3</span>, <span class="dv">5</span>)<span class="sc">!r}</span><span class="ss">, expected 2: check negative numbers."</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">abs</span>(add(<span class="fl">0.5</span>, <span class="fl">0.25</span>) <span class="op">-</span> <span class="fl">0.75</span>) <span class="op">&lt;</span> <span class="fl">1e-12</span>, <span class="ss">f"add(0.5, 0.25) returned </span><span class="sc">{</span>add(<span class="fl">0.5</span>, <span class="fl">0.25</span>)<span class="sc">!r}</span><span class="ss">, expected 0.75: check decimal numbers."</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <strong>Feedback</strong> button needs <code>#| task:</code> in the exercise and this line in <code>_quarto.yml</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-ai-feedback-context="Problem 2 — an add function in Python
+Write add(a, b) so that it returns the sum of a and b. For example, add(2, 2) is 4.
+Show the Quarto source
+The exercise, in index.qmd:
+The Feedback button needs #| task: in the exercise and this line in _quarto.yml:"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">py-exercise</span><span class="kw">:</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">feedback</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
 </section>
 <section id="prompt-player" class="level2">
 <h2 class="anchored" data-anchor-id="prompt-player">Prompt player</h2>
@@ -219,7 +331,7 @@ window.Quarto = {
 </div>
 
 
-<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"exercises":[{"component":"math-exercise","id":"workshop-two-plus-two","order":1,"runtimeId":"ctm-block-1","save":true,"source":"b8238e479194f819"},{"component":"py-exercise","id":"workshop-python-add","order":2,"runtimeId":"ctm-block-2","save":true,"source":"d2f182fcfd9daa73"}],"export":true,"messages":{"answered":"Answered, not graded","answersStorage":"Answers \u0026 storage","clearFailed":"Browser storage could not be cleared or updated. Use your browser settings to remove this course data.","confirmClearCourse":"Delete all your saved answers in this course?","confirmClearPage":"Delete all saved answers on this page?","confirmNewVariant":"Replace your filled answers with a new variant?","confirmSaveOff":"This deletes all saved answers in this course and stops saving.","copyAll":"Copy all","correct":"✓ correct","downloadHTML":"Download .html","downloadMarkdown":"Download .md","exercise":"Exercise","exportClose":"Close","exportTitle":"Export my answers","lastResult":"Last result","locale":"en","notSaving":"Answers aren’t being saved","outdated":"Outdated","partial":"½ partly correct","progressTitle":"Page progress","recordTooLarge":"This answer is too large to save. Copy it before leaving the page.","saveOff":"Do not save on this device","saveOn":"Save again","savedLocal":"Saved in this browser","savingDisabled":"Saving is off for this page.","savingLocal":"Saving in this browser","savingNotice":"Your answers are saved only in this browser.","savingOffNotice":"Saving is off on this device for this course.","settings":"Settings","showSaved":"Show your saved answer","sourceChanged":"The exercise has changed since you answered.","statusCorrect":"correct","statusInvalid":"invalid","statusPartial":"partly correct","statusWrong":"wrong","storageUnavailable":"Saving is unavailable. Your answers are kept in memory for this page only.","total":"{score} of {count}","unattempted":"– not attempted","variantChanged":"This variant has changed.","variantWithdrawn":"This variant has been withdrawn.","wrong":"✗ wrong"},"progress":false,"quizzes":[],"save":true,"v":1}</script>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"exercises":[{"component":"math-exercise","id":"workshop-two-plus-two","order":1,"runtimeId":"ctm-block-1","save":true,"source":"b8238e479194f819"},{"component":"py-exercise","id":"workshop-python-add","order":4,"runtimeId":"ctm-block-4","save":true,"source":"d2f182fcfd9daa73"}],"export":true,"messages":{"answered":"Answered, not graded","answersStorage":"Answers \u0026 storage","clearFailed":"Browser storage could not be cleared or updated. Use your browser settings to remove this course data.","confirmClearCourse":"Delete all your saved answers in this course?","confirmClearPage":"Delete all saved answers on this page?","confirmNewVariant":"Replace your filled answers with a new variant?","confirmSaveOff":"This deletes all saved answers in this course and stops saving.","copyAll":"Copy all","correct":"✓ correct","downloadHTML":"Download .html","downloadMarkdown":"Download .md","exercise":"Exercise","exportClose":"Close","exportTitle":"Export my answers","lastResult":"Last result","locale":"en","notSaving":"Answers aren’t being saved","outdated":"Outdated","partial":"½ partly correct","progressTitle":"Page progress","recordTooLarge":"This answer is too large to save. Copy it before leaving the page.","saveOff":"Do not save on this device","saveOn":"Save again","savedLocal":"Saved in this browser","savingDisabled":"Saving is off for this page.","savingLocal":"Saving in this browser","savingNotice":"Your answers are saved only in this browser.","savingOffNotice":"Saving is off on this device for this course.","settings":"Settings","showSaved":"Show your saved answer","sourceChanged":"The exercise has changed since you answered.","statusCorrect":"correct","statusInvalid":"invalid","statusPartial":"partly correct","statusWrong":"wrong","storageUnavailable":"Saving is unavailable. Your answers are kept in memory for this page only.","total":"{score} of {count}","unattempted":"– not attempted","variantChanged":"This variant has changed.","variantWithdrawn":"This variant has been withdrawn.","wrong":"✗ wrong"},"progress":false,"quizzes":[],"save":true,"v":1}</script>
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
 </section>
 

@@ -11,14 +11,14 @@
     "href": "index.html#problem-1-a-sum",
     "title": "CTM workshop",
     "section": "Problem 1 — a sum",
-    "text": "Problem 1 — a sum\nCompute \\(2+2\\).\n\nCompute 2 + 2\n\n\n\\(2+2=\\) \n\n\n  ✓ Check\n  ⓘ Input help\n  \n    💬 Feedback\n    ⚙"
+    "text": "Problem 1 — a sum\nCompute \\(2+2\\).\n\nCompute 2 + 2\n\n\n\\(2+2=\\) \n\n\n  ✓ Check\n  ⓘ Input help\n  \n    💬 Feedback\n    ⚙\n  \n\n\n\n\n\n\n\n\n\n\n\nNoteShow the Quarto source\n\n\n\n\n\nThe exercise, in index.qmd:\n```{math-exercise}\n#| label: workshop-two-plus-two\n#| caption: Compute 2 + 2\n#| mode: equivalent\n#| field-labels: 2 + 2\n\n$2+2=$ __[4]\n```\nThe Similar problem button is switched on for the whole site in _quarto.yml:\nai-feedback:\n  similar: true\n  policy-files:\n    - feedback/similar-problems.yml\n    - feedback/tutor.yml\n  generation-policy: {default: similar-practice}"
   },
   {
     "objectID": "index.html#problem-2-an-add-function-in-python",
     "href": "index.html#problem-2-an-add-function-in-python",
     "title": "CTM workshop",
     "section": "Problem 2 — an add function in Python",
-    "text": "Problem 2 — an add function in Python\nWrite add(a, b) so that it returns the sum of a and b. For example, add(2, 2) is 4.\n\n  \n    Please enable JavaScript to load the interactive exercise."
+    "text": "Problem 2 — an add function in Python\nWrite add(a, b) so that it returns the sum of a and b. For example, add(2, 2) is 4.\n\n  \n    Please enable JavaScript to load the interactive exercise.\n  \n\n\n\n\n\n\n\n\nNoteShow the Quarto source\n\n\n\n\n\nThe exercise, in index.qmd:\n```{py-exercise}\n#| label: workshop-python-add\n#| caption: The add function, in Python\n#| task: Write add(a, b) to return the sum of a and b.\ndef add(a, b):\n    pass\n\n## TESTS ##\nassert add(2, 2) is not None, \"add(2, 2) returned None: does the function end with a return statement?\"\nassert add(2, 2) == 4, f\"add(2, 2) returned {add(2, 2)!r}, expected 4.\"\nassert add(-3, 5) == 2, f\"add(-3, 5) returned {add(-3, 5)!r}, expected 2: check negative numbers.\"\nassert abs(add(0.5, 0.25) - 0.75) &lt; 1e-12, f\"add(0.5, 0.25) returned {add(0.5, 0.25)!r}, expected 0.75: check decimal numbers.\"\n```\nThe Feedback button needs #| task: in the exercise and this line in _quarto.yml:\npy-exercise:\n  feedback: true"
   },
   {
     "objectID": "index.html#prompt-player",
