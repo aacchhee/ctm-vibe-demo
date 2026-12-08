@@ -7,8 +7,11 @@
 // pages (assets/handskrift/fyll-inn.js).
 //
 // <script src="assets/js-yaml.min.js"></script>
-// <script src="assets/prompt-player.js" data-feedback-dir="feedback/"
+// <script src="assets/prompt-player.js?v=3" data-feedback-dir="feedback/"
 //         data-files="similar-problems.yml,tutor.yml"></script>
+//
+// The ?v= in the page's src makes browsers fetch a changed player: raise it
+// with every change to this file (GitHub Pages lets browsers cache it 10 min).
 //
 // data-files are the LAST entries of the page's ai-feedback policy-files, in
 // the same order; the player replaces those layers. It fills #prompt-player, or
