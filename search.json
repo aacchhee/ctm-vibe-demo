@@ -1,0 +1,23 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "CTM workshop",
+    "section": "",
+    "text": "Your answers are saved only in this browser.Do not save on this device\nExport my answers\nDelete answers on this page\nDelete all your answers in this course\nTwo small problems: one checked mathematics answer and one Python function."
+  },
+  {
+    "objectID": "index.html#problem-1-a-sum",
+    "href": "index.html#problem-1-a-sum",
+    "title": "CTM workshop",
+    "section": "Problem 1 — a sum",
+    "text": "Problem 1 — a sum\nCompute \\(2+2\\).\n\nCompute 2 + 2\n\n\n\\(2+2=\\) \n\n\n  ✓ Check\n  ⓘ Input help\n  \n    💬 Feedback\n    ⚙"
+  },
+  {
+    "objectID": "index.html#problem-2-an-add-function-in-python",
+    "href": "index.html#problem-2-an-add-function-in-python",
+    "title": "CTM workshop",
+    "section": "Problem 2 — an add function in Python",
+    "text": "Problem 2 — an add function in Python\nWrite add(a, b) so that it returns the sum of a and b. For example, add(2, 2) is 4.\n\n  \n    Please enable JavaScript to load the interactive exercise."
+  }
+]
